@@ -15,11 +15,11 @@ has had a natural-pace run.
 ## Checklist (alpha, 0.1.0)
 
 - [x] Runs A–C (`docs/test-runs.md`): items 1–9 pass, item 9 with the crisis stall, which the
-      store text names. Items 10 and the natural-pace run are open, also named.
+      store text names. Item 10 and the natural-pace run are open, also named.
 - [x] `name="Ideological Rivals (Alpha)"`, `version="0.1.0"`, `supported_version="v4.6.*"`, tags,
       `picture="thumbnail.png"` (512×512, our own art).
-- [ ] Discord: forum `ideological-rivals` under MODS, invite into `../docs/discord.md`'s table,
-      and in place of `INVITE` in `README.md` and `store/ideological_rivals.bbcode`.
+- [x] Discord: forum `ideological-rivals` under MODS, invite `Usxt9Pfbvt` (2026-11-27), in
+      `../docs/discord.md`'s table, `README.md` and the store text.
 - [ ] `../scripts/clean-mods.sh -n`, then without `-n` (removes the empty `.claude/` in
       `ideological_rivals/`; the launcher would upload it).
 - [ ] Launcher closed → `../scripts/link-mod.sh stellaris-mod-IdeologicalRivals/ideological_rivals`

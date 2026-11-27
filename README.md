@@ -15,7 +15,7 @@ Force of Will yourself, your rivals redouble their efforts.
 
 Overrides nothing from vanilla. Add it at game start; it does nothing in a running campaign.
 
-Bugs and feedback: the [ideological-rivals forum on Discord](https://discord.gg/INVITE). Store
+Bugs and feedback: the [ideological-rivals forum on Discord](https://discord.gg/Usxt9Pfbvt). Store
 pages and the release checklist: `PUBLISHING.md`.
 
 ## Layout
