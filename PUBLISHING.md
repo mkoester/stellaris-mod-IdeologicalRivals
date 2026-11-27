@@ -25,9 +25,9 @@ has had a natural-pace run.
 - [ ] Launcher closed → `../scripts/link-mod.sh stellaris-mod-IdeologicalRivals/ideological_rivals`
       → `../scripts/store_texts.py --all` → launcher open. If the upload dialog does not see the
       symlinked mod (Linux), copy the folder into `<user dir>/mod/` and upload the copy.
-- [ ] Upload to **Steam Workshop**. A first upload starts **Hidden**: set it Public. The launcher
+- [x] Upload to **Steam Workshop** (2026-11-27, `3846692676`; the API answered result 9, not visible, right after: still Hidden?). A first upload starts **Hidden**: set it Public. The launcher
       writes `remote_file_id` into `descriptor.mod`: commit it.
-- [ ] Upload to **Paradox Mods**; its ID is `remotePdxId` in the launcher's
+- [ ] Upload to **Paradox Mods** (failed 2026-11-27); its ID is `remotePdxId` in the launcher's
       `<user dir>/launcher-v2.sqlite`, table `mods` (read a copy).
 - [ ] IDs into the table below and into `../docs/store-more-from-me.md`: a line in the block, a
       row in "Where it goes". A line in `~/Projects/workspace_oss/releases/mods.txt`. Then
@@ -42,8 +42,8 @@ has had a natural-pace run.
 
 | Store | Item ID | URL |
 |---|---|---|
-| Steam Workshop | | |
-| Paradox Mods | | |
+| Steam Workshop | `3846692676` | https://steamcommunity.com/sharedfiles/filedetails/?id=3846692676 |
+| Paradox Mods | — | upload failed 2026-11-27 |
 
 `descriptor.mod` carries only the Workshop ID (`remote_file_id`); the launcher keeps the Paradox
 one in its own database.
