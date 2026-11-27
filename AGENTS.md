@@ -1,7 +1,7 @@
 # Ideological Rivals
 
 Stellaris mod (game **4.6.x**; each ambition needs its DLC: Willpower, Nemesis, Infernals),
-private, working title, started 2026-11-24, first test run 2026-11-24. At game start 1–3 AI
+alpha being published 2026-11-27 (`PUBLISHING.md`), started 2026-11-24, first test run 2026-11-24. At game start 1–3 AI
 empires become the player's ideological rivals. They sit far from the player and from each
 other, they get fanatic ethics opposed to the player's, and each pursues an **ambition** that fits
 its primary ethic (see "Ambitions"). If the player takes Force of Will too, the rivals speed up.
@@ -107,7 +107,10 @@ Runs A–C done (`docs/test-runs.md`): checklist items 1–9 pass; item 9 shows 
   inside quotes in a scripted effect comes out one character off (modding insights doc 07); log
   per value from the event instead. And Ba Grax's
   government showed a "?" icon in the diplomacy screen (run C, not understood).
-- Store texts, Discord forum and publishing are not started; the thumbnail is done.
+- **Alpha (2026-11-27, user):** published without the natural-pace run and without balancing
+  changes, to collect feedback (`PUBLISHING.md`). The store text lists the numbers as "still being
+  tuned" and the open questions above as "What I am watching": when a test run or player feedback
+  settles one, update `store/ideological_rivals.bbcode` too.
 
 ## Script pitfalls (seen in run B)
 

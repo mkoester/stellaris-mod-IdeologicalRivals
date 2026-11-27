@@ -1,6 +1,7 @@
 # Ideological Rivals
 
-A Stellaris mod (game **4.6.x**). In development. Each ambition needs its DLC: Force of Will
+A Stellaris mod (game **4.6.x**), in **alpha**: it works in test games, the numbers are first
+guesses, and feedback is very welcome. Each ambition needs its DLC: Force of Will
 needs **Willpower**, Become the Crisis **Nemesis**, Galactic Hyperthermia the **Infernals** species
 pack. A rival only gets ethics whose ambition your game offers; with none of the three, rivals
 pursue no ambition.
@@ -13,6 +14,9 @@ a militarist rival **Become the Crisis**, a xenophobe one **Galactic Hyperthermi
 Force of Will yourself, your rivals redouble their efforts.
 
 Overrides nothing from vanilla. Add it at game start; it does nothing in a running campaign.
+
+Bugs and feedback: the [ideological-rivals forum on Discord](https://discord.gg/INVITE). Store
+pages and the release checklist: `PUBLISHING.md`.
 
 ## Layout
 
