@@ -20,12 +20,12 @@ has had a natural-pace run.
       `picture="thumbnail.png"` (512×512, our own art).
 - [x] Discord: forum `ideological-rivals` under MODS, invite `Usxt9Pfbvt` (2026-11-27), in
       `../docs/discord.md`'s table, `README.md` and the store text.
-- [ ] `../scripts/clean-mods.sh -n`, then without `-n` (removes the empty `.claude/` in
+- [x] `../scripts/clean-mods.sh -n`, then without `-n` (removes the empty `.claude/` in
       `ideological_rivals/`; the launcher would upload it).
-- [ ] Launcher closed → `../scripts/link-mod.sh stellaris-mod-IdeologicalRivals/ideological_rivals`
+- [x] Launcher closed → `../scripts/link-mod.sh stellaris-mod-IdeologicalRivals/ideological_rivals`
       → `../scripts/store_texts.py --all` → launcher open. If the upload dialog does not see the
       symlinked mod (Linux), copy the folder into `<user dir>/mod/` and upload the copy.
-- [x] Upload to **Steam Workshop** (2026-11-27, `3846692676`; the API answered result 9, not visible, right after: still Hidden?). A first upload starts **Hidden**: set it Public. The launcher
+- [x] Upload to **Steam Workshop** (2026-11-27, `3846692676`), set Public the same day (API: `visibility` 0, the store text in place). A first upload starts **Hidden**: set it Public. The launcher
       writes `remote_file_id` into `descriptor.mod`: commit it.
 - [ ] Upload to **Paradox Mods** (failed 2026-11-27); its ID is `remotePdxId` in the launcher's
       `<user dir>/launcher-v2.sqlite`, table `mods` (read a copy).
