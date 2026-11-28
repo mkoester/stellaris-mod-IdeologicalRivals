@@ -29,14 +29,14 @@ has had a natural-pace run.
       writes `remote_file_id` into `descriptor.mod`: commit it.
 - [ ] Upload to **Paradox Mods** (failed 2026-11-27); its ID is `remotePdxId` in the launcher's
       `<user dir>/launcher-v2.sqlite`, table `mods` (read a copy).
-- [ ] IDs into the table below and into `../docs/store-more-from-me.md`: a line in the block, a
+- [x] IDs into the table below and into `../docs/store-more-from-me.md`: a line in the block, a
       row in "Where it goes". A line in `~/Projects/workspace_oss/releases/mods.txt`. Then
       `../scripts/store_texts.py --all` and re-upload the other mods' descriptions.
-- [ ] GitHub repo public:
+- [x] GitHub repo public (2026-11-27):
       `gh repo edit mkoester/stellaris-mod-IdeologicalRivals --visibility public --accept-visibility-change-consequences`.
       Workspace `AGENTS.md`: IdeologicalRivals moves from Private to Public.
-- [ ] Announcement: `../docs/announcement.md`, and our Discord's `#announcements`.
-- [ ] A note to Montu and E3po (drafted in the session of 2026-11-27, not kept in the repo).
+- [x] Announcement: `../docs/announcement.md`, and our Discord's `#announcements` (2026-11-27).
+- [ ] A note to Montu and E3po (drafted in the session of 2026-11-27, not kept in the repo): E3po written 2026-11-27, Montu open.
 
 ## Published IDs
 
