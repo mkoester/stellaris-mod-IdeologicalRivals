@@ -88,6 +88,19 @@ get `irv.22`, worded per ambition.
 - `irv_rival_drive` (+10 % unity) on every rival helps it reach the 3 perks. It also carries an
   opinion of −50 toward the player.
 
+## Game updates
+
+- **4.6.1 (open beta of 2026-11-27, checked in its files):** `ap_force_of_will` is unchanged
+  (identical to the 4.6.0 copy in `git show 894f7d0^`), and it still bans the three ethics. The
+  changes that touch the paths are on the test checklist, item 11. 0 CWTools findings.
+- **4.6.2 (announced for about 2026-12-11):** Force of Will opens to authoritarian ideologies.
+  The user decided on 2026-11-27: once the 4.6.2 beta files are installed, authoritarian becomes
+  a primary that goes the Force of Will path (`irv_reachable_authoritarian`, `irv_choose_aim`,
+  the Force of Will branch of `irv_grant_ambition`, which checks vanilla's bans itself), then a
+  test run. Check the new perk file first: the notes name only authoritarian, not militarist or
+  xenophobe. 4.6.2 also removes the civics that a new Absolute Ethic no longer permits. Check
+  whether `irv_fix_authority`'s civic refill still has anything to do.
+
 ## Design questions (from run C)
 
 - The crisis rivals stall where vanilla's AI would not have chosen the path: Become the Crisis
@@ -110,7 +123,8 @@ Runs A–C done (`docs/test-runs.md`): checklist items 1–9 pass; item 9 shows 
 - **Alpha (2026-11-27, user):** published without the natural-pace run and without balancing
   changes, to collect feedback (`PUBLISHING.md`). The store text lists the numbers as "still being
   tuned" and the open questions above as "What I am watching": when a test run or player feedback
-  settles one, update `store/ideological_rivals.bbcode` too.
+  settles one, update `store/ideological_rivals.bbcode` too. The Discord forum's About post
+  (pinned 2026-11-27) is `docs/discord-posts.md` in the workspace: keep it in step as well.
 
 ## Script pitfalls (seen in run B)
 
