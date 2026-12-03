@@ -93,7 +93,7 @@ get `irv.22`, worded per ambition.
 - **4.6.1 (open beta of 2026-11-27, checked in its files):** `ap_force_of_will` is unchanged
   (identical to the 4.6.0 copy in `git show 894f7d0^`), and it still bans the three ethics. The
   changes that touch the paths are on the test checklist, item 11. 0 CWTools findings.
-- **4.6.2 (announced for about 2026-12-11):** Force of Will opens to authoritarian ideologies.
+- **4.6.2 (open beta from 2026-12-04, release expected 2026-12-10):** Force of Will opens to authoritarian ideologies.
   The user decided on 2026-11-27: once the 4.6.2 beta files are installed, authoritarian becomes
   a primary that goes the Force of Will path (`irv_reachable_authoritarian`, `irv_choose_aim`,
   the Force of Will branch of `irv_grant_ambition`, which checks vanilla's bans itself), then a
