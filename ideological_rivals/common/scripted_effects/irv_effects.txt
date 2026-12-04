@@ -19,6 +19,7 @@ irv_init_reachable = {
 		limit = { irv_reachable_fow = yes }
 		set_global_flag = irv_reachable_fow
 		set_global_flag = irv_reachable_egalitarian
+		set_global_flag = irv_reachable_authoritarian
 		set_global_flag = irv_reachable_xenophile
 		set_global_flag = irv_reachable_pacifist
 		set_global_flag = irv_reachable_spiritualist
@@ -219,9 +220,8 @@ irv_fix_authority = {
 }
 
 # Pick and apply a rival's ethics, then its ambition. Scope: rival. The player's fanatic ethic is
-# used first. Authoritarian is never a primary: vanilla Force of Will bars an authoritarian
-# ideology, and no other ambition suits it, so an egalitarian player is opposed by secondaries.
-# Likewise militarist without Nemesis, xenophobe without Infernals, any other without Willpower.
+# used first. A primary needs a reachable ambition: militarist needs Nemesis, xenophobe Infernals,
+# any other Willpower (authoritarian since 4.6.2, which opened Force of Will to it).
 irv_shape_rival = {
 	irv_try_primary = { PLAYER = ethic_fanatic_authoritarian AXIS = authority OPP = egalitarian }
 	irv_try_primary = { PLAYER = ethic_fanatic_xenophile AXIS = xeno OPP = xenophobe }
@@ -310,7 +310,11 @@ irv_grant_ambition = {
 				has_country_flag = irv_aim_fow
 				is_fanatic = yes
 				exists = ideology
-				ideology = { is_ideology_custodian = root }
+				ideology = {
+					is_ideology_custodian = root
+					is_militarist = no
+					is_xenophobe = no
+				}
 			}
 			add_ascension_perk = ap_force_of_will
 		}
@@ -352,43 +356,65 @@ irv_announce = {
 
 # --- Ideology ---------------------------------------------------------------------------------
 
-# Found the rival's ideology from its primary ethic (vanilla generate_ideology_from_faction_or_ethic,
-# common/scripted_effects/forceofwill_scripted_effects.txt). Scope: rival.
-# Inlined per ethic, no helper effect: the vanilla chain is 3 levels deep (from_faction_or_ethic →
-# from_faction → generate_ideology), and scripted effects stop running beyond 5 (modding insights,
-# doc 07). This way irv.10 → here → vanilla stays at 4.
+# Found the rival's ideology from its primary ethic. Scope: rival.
+# What vanilla's generate_ideology_from_faction_or_ethic did up to 4.6.1; 4.6.2 removed it (now
+# save_ideology_source_faction, which only saves a faction). Built from what both versions have
+# (common/scripted_effects/forceofwill_scripted_effects.txt): a fanatic faction of the primary
+# ethic, else the rival's own fanatic ethic, else any fanatic faction, else vanilla's default.
+# Depth: irv.10 → here → irv_found_ideology_of → generate_ideology_from_faction → generate_ideology
+# is 4 of the 5 levels scripted effects run (modding insights, doc 07). Add none.
 irv_found_ideology = {
+	irv_found_ideology_of = { E = egalitarian }
+	irv_found_ideology_of = { E = authoritarian }
+	irv_found_ideology_of = { E = xenophile }
+	irv_found_ideology_of = { E = xenophobe }
+	irv_found_ideology_of = { E = pacifist }
+	irv_found_ideology_of = { E = militarist }
+	irv_found_ideology_of = { E = spiritualist }
+	irv_found_ideology_of = { E = materialist }
 	if = {
-		limit = { has_country_flag = irv_primary_egalitarian NOT = { exists = ideology } }
-		generate_ideology_from_faction_or_ethic = { ETHIC = egalitarian }
+		limit = { NOT = { exists = ideology } }
+		random_pop_faction = {
+			limit = {
+				is_faction_fanatic = yes
+				NOR = {
+					exists = ideology
+					has_ethic = ethic_gestalt_consciousness
+				}
+			}
+			generate_ideology_from_faction = yes
+		}
 	}
 	if = {
-		limit = { has_country_flag = irv_primary_authoritarian NOT = { exists = ideology } }
-		generate_ideology_from_faction_or_ethic = { ETHIC = authoritarian }
+		limit = { NOT = { exists = ideology } }
+		generate_ideology = yes
 	}
+}
+
+# For irv_found_ideology: an ideology of ethic $E$ if it is the rival's primary. Scope: rival.
+# The ethic tests spell out vanilla's is_$E$ / is_fanatic_$E$ (00_scripted_triggers.txt): CWTools
+# cannot read a trigger whose name is a parameter.
+irv_found_ideology_of = {
 	if = {
-		limit = { has_country_flag = irv_primary_xenophile NOT = { exists = ideology } }
-		generate_ideology_from_faction_or_ethic = { ETHIC = xenophile }
-	}
-	if = {
-		limit = { has_country_flag = irv_primary_xenophobe NOT = { exists = ideology } }
-		generate_ideology_from_faction_or_ethic = { ETHIC = xenophobe }
-	}
-	if = {
-		limit = { has_country_flag = irv_primary_pacifist NOT = { exists = ideology } }
-		generate_ideology_from_faction_or_ethic = { ETHIC = pacifist }
-	}
-	if = {
-		limit = { has_country_flag = irv_primary_militarist NOT = { exists = ideology } }
-		generate_ideology_from_faction_or_ethic = { ETHIC = militarist }
-	}
-	if = {
-		limit = { has_country_flag = irv_primary_spiritualist NOT = { exists = ideology } }
-		generate_ideology_from_faction_or_ethic = { ETHIC = spiritualist }
-	}
-	if = {
-		limit = { has_country_flag = irv_primary_materialist NOT = { exists = ideology } }
-		generate_ideology_from_faction_or_ethic = { ETHIC = materialist }
+		limit = { has_country_flag = irv_primary_$E$ NOT = { exists = ideology } }
+		random_pop_faction = {
+			limit = {
+				is_faction_fanatic = yes
+				irv_has_ethic_or_stronger = { E = $E$ }
+				NOT = { exists = ideology }
+			}
+			generate_ideology_from_faction = yes
+		}
+		if = {
+			limit = {
+				NOT = { exists = ideology }
+				OR = {
+					has_ethic = ethic_fanatic_$E$
+					has_ethic = ethic_absolute_$E$
+				}
+			}
+			generate_ideology = { ETHIC = ethic_fanatic_$E$ }
+		}
 	}
 }
 

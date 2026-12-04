@@ -8,13 +8,13 @@ each run, check `error.log` for `irv` lines.
 1. **Loads**: `error.log` has no `irv` lines. Without this, nothing else counts.
 2. **Huge galaxy**, egalitarian/xenophile/pacifist player: `event irv.900` lists 3 rivals:
    fanatic xenophobe (`aim_hyperthermia`), fanatic militarist (`aim_crisis`), and fanatic
-   spiritualist or materialist (`aim_fow`), each with authoritarian as secondary. No rival is
-   fanatic authoritarian. `event irv.903`: the rivals have the highest spread among the candidates
+   spiritualist or materialist (`aim_fow`), each with authoritarian as secondary. (4.6.1: no rival
+   is fanatic authoritarian; 4.6.2: an authoritarian primary is possible, item 12.) `event irv.903`: the rivals have the highest spread among the candidates
    (see run A). Their governments are valid (no egalitarian dictatorship, no empty civic slots
    left unfilled for long).
 3. **Small galaxy**: exactly 1 rival. (Medium and large: 2.)
-4. **Gestalt player**: rivals still chosen, random ethics on distinct axes, none authoritarian as
-   primary.
+4. **Gestalt player**: rivals still chosen, random ethics on distinct axes (4.6.1: none
+   authoritarian as primary).
 5. **Ideology**: after the first contact, only the Force of Will rival founds an ideology of its
    primary ethic and is its custodian (`irv.900`: "has an ideology"). The crisis rivals found none
    (watch a few years: vanilla's own yearly roll may still found one).
@@ -43,6 +43,14 @@ each run, check `error.log` for `irv` lines.
       declares one war on all its followers, and the followers join as defenders. Check who
       ends up in those wars (the player, if they adopted the rival's ideology).
     - The ambition victory now counts only the Force of Will empire's own wars.
+12. **4.6.2 (0.1.1)**, on 4.6.2 only:
+    - A fanatic-egalitarian player (fanatic egalitarian + two others): one rival is fanatic
+      authoritarian with `aim_fow` (`irv.900`).
+    - After its first contact it founds an authoritarian ideology and is its custodian. That is
+      the rebuilt `irv_found_ideology`: 0.1.0 founded none on 4.6.2.
+    - `irv.902`, then next month "has Force of Will" and `IRV ambition granted: Force of Will`.
+    - Every other `aim_fow` rival founds its ideology as in item 5.
+    - `error.log`: no `irv` lines, no "Max effects post init recursive depth".
 
 ## Results
 

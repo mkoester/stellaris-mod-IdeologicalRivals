@@ -22,7 +22,8 @@ Conventions, as in the sibling mods:
 
 Vanilla 4.6.0 (`common/ascension_perks/00_ascension_perks.txt`, checked 2026-11-24):
 - **Force of Will** bars an ideology that is militarist, xenophobe or authoritarian, and needs 3
-  perks, a fanatic ethic and custody of its ideology.
+  perks, a fanatic ethic and custody of its ideology. 4.6.2 dropped the authoritarian ban;
+  militarist and xenophobe stay barred.
 - **Become the Crisis** and **Galactic Hyperthermia** bar xenophiles and pacifists, the exact
   mirror. Their AI weight is 0 unless the empire is militarist, xenophobe or gestalt, and 0 below
   10 % of the galaxy (Become the Crisis), or for a non-infernal empire and after the first taker
@@ -34,11 +35,11 @@ Hence (the user's decision, 2026-11-24), set in `irv_choose_aim` as a country fl
 - primary militarist → `irv_aim_crisis` (Become the Crisis, needs Nemesis);
 - primary xenophobe → `irv_aim_hyperthermia` (needs Infernals);
 - any other primary → `irv_aim_fow`.
-- **Authoritarian is never a primary**: it opposes an egalitarian player as a secondary ethic only.
+- Authoritarian was never a primary up to 4.6.1 (secondary only). Since 4.6.2 it goes the Force
+  of Will path like the other Willpower ethics (the user's decision of 2026-11-27, done 0.1.1).
 - **A primary needs a reachable ambition** (`irv_reachable_<ethic>`): militarist needs Nemesis,
   xenophobe Infernals (neither on Civilian, vanilla `blocks_disruptive_gameplay`), any other
-  Willpower with ideologies on. Otherwise that ethic opposes the player as a secondary only, like
-  authoritarian. If nothing reachable is left, a random primary (`KIND = fallback`) without an
+  Willpower with ideologies on. Otherwise that ethic opposes the player as a secondary only. If nothing reachable is left, a random primary (`KIND = fallback`) without an
   ambition: the empire stays a rival only. A descriptor cannot declare a DLC: name them in the
   store text.
 
@@ -76,11 +77,12 @@ get `irv.22`, worded per ambition.
   the player holds.
 - `irv_fix_authority` refills civics with `civics = random` when civic points are left unused:
   `remove_invalid_civics` once left a rival with none (run B).
-- `irv.10` (monthly, rivals only) founds a Force of Will rival's ideology through vanilla
-  `generate_ideology_from_faction_or_ethic`. It waits until the rival knows another empire,
-  because vanilla `can_generate_ideology` needs contact. The vanilla effect is itself 3 levels
-  deep, so `irv_found_ideology` calls it directly, with no helper in between. Scripted effects stop
-  running beyond 5 levels (modding insights doc 07); count the levels before adding one.
+- `irv.10` (monthly, rivals only) founds a Force of Will rival's ideology (`irv_found_ideology`).
+  It waits until the rival knows another empire, because vanilla `can_generate_ideology` needs
+  contact. Until 0.1.0 it called vanilla `generate_ideology_from_faction_or_ethic`, which 4.6.2
+  removed; now it rebuilds that from `generate_ideology_from_faction` and `generate_ideology`,
+  which 4.6.1 and 4.6.2 both have. The chain is 4 levels deep. Scripted effects stop running
+  beyond 5 levels (modding insights doc 07); count the levels before adding one.
 - `irv.20` (`on_ascension_perk_picked`): when the player takes Force of Will, every rival gets
   `irv_rival_redoubled` and `irv.10` adds `@irv_willpower_monthly` willpower each month to the
   rivals on Force of Will. No modifier scales objective rewards: `country_willpower_produces_mult`
@@ -93,13 +95,21 @@ get `irv.22`, worded per ambition.
 - **4.6.1 (open beta of 2026-11-27, checked in its files):** `ap_force_of_will` is unchanged
   (identical to the 4.6.0 copy in `git show 894f7d0^`), and it still bans the three ethics. The
   changes that touch the paths are on the test checklist, item 11. 0 CWTools findings.
-- **4.6.2 (open beta from 2026-12-04, release expected 2026-12-10):** Force of Will opens to authoritarian ideologies.
-  The user decided on 2026-11-27: once the 4.6.2 beta files are installed, authoritarian becomes
-  a primary that goes the Force of Will path (`irv_reachable_authoritarian`, `irv_choose_aim`,
-  the Force of Will branch of `irv_grant_ambition`, which checks vanilla's bans itself), then a
-  test run. Check the new perk file first: the notes name only authoritarian, not militarist or
-  xenophobe. 4.6.2 also removes the civics that a new Absolute Ethic no longer permits. Check
-  whether `irv_fix_authority`'s civic refill still has anything to do.
+- **4.6.2 (open beta of 2026-12-04, checked in its files; 0.1.1):**
+  - Vanilla removed `generate_ideology_from_faction_or_ethic` and `generate_ideology_for_empire`
+    (now `save_ideology_source_faction[_for_empire]`, which only save a faction). 0.1.0 would found
+    no ideology on 4.6.2. `irv_found_ideology` rebuilds the old effect (above).
+  - `ap_force_of_will` drops only the authoritarian ban. So `irv_init_reachable` sets
+    `irv_reachable_authoritarian` with the other Willpower ethics, and `irv_choose_aim` gives it
+    `irv_aim_fow` unchanged. `irv_grant_ambition` now checks the two bans left (ideology not
+    militarist, not xenophobe), as `possible` does.
+  - 0.1.1 is for 4.6.2 only: the mod adds the perk past `possible`, so on 4.6.1 an authoritarian
+    rival would get Force of Will that vanilla bars. Upload once 4.6.2 is public.
+  - Authorities: oligarchic, dictatorial and imperial lift their egalitarian bans only for an
+    empire with the new tenet Expanding the Dialectic plus Shared Burdens or Worker Cooperative.
+    A rival being shaped has no tenet, so `irv_fix_authority` stays as it is, refill included
+    (`remove_invalid_civics` still drops what the ethics forbid).
+  - Test run: checklist item 12.
 
 ## Design questions (from run C)
 

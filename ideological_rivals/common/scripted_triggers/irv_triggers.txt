@@ -94,8 +94,19 @@ irv_player_holds = {
 
 # Does this game offer the ambition a fanatic $E$ rival would pursue? Militarist: Become the
 # Crisis (Nemesis); xenophobe: Galactic Hyperthermia (Infernals); both barred on Civilian (vanilla
-# blocks_disruptive_gameplay). Authoritarian: none (Force of Will bars it). Any other: Force of
-# Will (Willpower, ideologies on). Read once into global flags by irv_init_reachable.
+# blocks_disruptive_gameplay). Any other: Force of Will (Willpower, ideologies on), authoritarian
+# included since 4.6.2 (4.6.1 barred an authoritarian ideology). Read once into global flags by
+# irv_init_reachable.
 irv_reachable_militarist = { has_nemesis = yes blocks_disruptive_gameplay = no }
 irv_reachable_xenophobe = { has_infernals = yes blocks_disruptive_gameplay = no }
 irv_reachable_fow = { has_force_of_will_dlc = yes ideologies_enabled = yes }
+
+# Vanilla's is_$E$ (00_scripted_triggers.txt) for any scope with ethics (country, faction):
+# the ethic, fanatic or absolute. Scope: country or pop faction.
+irv_has_ethic_or_stronger = {
+	OR = {
+		has_ethic = ethic_$E$
+		has_ethic = ethic_fanatic_$E$
+		has_ethic = ethic_absolute_$E$
+	}
+}
