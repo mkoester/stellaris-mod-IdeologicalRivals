@@ -21,7 +21,13 @@ an authoritarian ideology, and the mod adds the perk without vanilla's `possible
 - [x] In game, on 4.6.2: a rival founds its ideology (`irv_found_ideology` no longer calls the
       vanilla effect 4.6.2 removed); an authoritarian primary gets Force of Will (test checklist
       item 12, run D, public 4.6.2, 2026-12-09).
-- [ ] Upload to the Workshop (Paradox Mods: first upload still owed). Change note: "Works with
+- [x] Workshop (2026-12-09, API: public, updated 20:51).
+- [ ] Paradox Mods: failed again 2026-12-09, "Finalizing publication failed" (launcher log,
+      no reason). Its tag "AI" is not in Paradox Mods' Stellaris tag list, the only difference
+      from our successful uploads; BPVR-Layout failed the same way with valid tags. Next: untick
+      "AI" in the form (Paradox Mods only; the descriptor keeps it until the next real change),
+      then, if it still fails, another name (a failed first upload may hold the name). Record
+      which worked. Change note: "Works with
       Stellaris 4.6.2: rivals found their ideology again (4.6.2 renamed the game's effect the mod
       called). Authoritarian rivals now pursue Force of Will, which 4.6.2 opens to authoritarian
       ideologies."
