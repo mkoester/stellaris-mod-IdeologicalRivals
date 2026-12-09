@@ -146,3 +146,22 @@ three DLCs; the mod with regular-empires-only candidates and the civic refill; s
   - Granted at 2200 by the test shortcut, the paths had no economy behind them; a natural grant
     comes with the third perk (decades later). Whether they then move is the open question: see
     "Design questions" in `AGENTS.md`.
+
+**Run D (2026-12-09, public 4.6.2, 0.1.1, huge galaxy, player fanatic egalitarian + one more,
+save `unitednationsofearth_-15512622/2200.03.01.sav`; playset `4-6-irv-test`: DevTools + the dev
+copy):** item 12 passed.
+- `irv.900` at 2200.01.01: rival 2 (Autocracy of Nuur) is primary authoritarian, secondary
+  xenophobe, `aim_fow`; rival 1 xenophobe/`aim_hyperthermia`, rival 3 militarist/`aim_crisis`,
+  both with authoritarian as secondary.
+- After `devtools.5` and one month (2200.02.01): Nuur "has an ideology" and is its custodian, from
+  the rebuilt `irv_found_ideology`. The crisis rivals founded none.
+- `irv.902` at 2200.02.01: all three granted (`IRV ambition granted: Force of Will` for Nuur);
+  2200.03.01: "has Force of Will", "has Galactic Hyperthermia", "has Become the Crisis". Three
+  `irv.22` announcements.
+- `error.log`: no `irv` line, no "recursive depth". New: one line per rival at game start,
+  `Failed to choose personality type for <name> with country type default and ethics` (the
+  ethics list empty). It comes from `irv_apply_ethics`'s `clear_ethos`: the engine re-picks the
+  personality before the new ethics are added. Harmless: by 2200.03.01 each rival had a fitting
+  one (Nuur `hegemonic_imperialists`; the crisis paths' own `hyperthermia_empire` and
+  `became_the_crisis`). Earlier runs kept no `error.log`, so whether 4.6.0/4.6.1 logged it too is
+  unknown.

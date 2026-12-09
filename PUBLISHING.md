@@ -18,8 +18,9 @@ Upload only once 4.6.2 is public (expected 2026-12-10): on 4.6.1, vanilla Force 
 an authoritarian ideology, and the mod adds the perk without vanilla's `possible`.
 
 - [x] `version="0.1.1"`.
-- [ ] In game, on 4.6.2: a rival founds its ideology (`irv_found_ideology` no longer calls the
-      vanilla effect 4.6.2 removed); an authoritarian primary gets Force of Will (test checklist).
+- [x] In game, on 4.6.2: a rival founds its ideology (`irv_found_ideology` no longer calls the
+      vanilla effect 4.6.2 removed); an authoritarian primary gets Force of Will (test checklist
+      item 12, run D, public 4.6.2, 2026-12-09).
 - [ ] Upload to the Workshop (Paradox Mods: first upload still owed). Change note: "Works with
       Stellaris 4.6.2: rivals found their ideology again (4.6.2 renamed the game's effect the mod
       called). Authoritarian rivals now pursue Force of Will, which 4.6.2 opens to authoritarian
